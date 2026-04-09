@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "299994801736",
+    "project_id": "mwdical-hub",
+    "storage_bucket": "mwdical-hub.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:299994801736:android:038cc618f4d98b277e1a7d",
+        "android_client_info": {
+          "package_name": "com.example.mwdical_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIQLo0ondpmGnJvEuffEU_RRQsrBO-Qqo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
