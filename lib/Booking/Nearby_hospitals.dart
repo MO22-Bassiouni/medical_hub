@@ -43,6 +43,17 @@ class _NearbyHospitalsState extends State<NearbyHospitals> {
   String? selectedHospital;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final isArabic = context.read<SetingsCubit>().isArabic;
+      setState(() {
+        selectedHospital = isArabic ? hospitalsAr[0]['name'] : hospitalsEn[0]['name'];
+      });
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocBuilder<SetingsCubit, setingstates>(
       builder: (context, state) {
@@ -135,7 +146,7 @@ class _NearbyHospitalsState extends State<NearbyHospitals> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                isArabic 
+                                isArabic
                                     ? 'على بعد 1.2 كم\nمفتوح الآن + طوارئ 24/7'
                                     : '1.2km away\nOpen now + 24/7 Emergency',
                                 style: TextStyle(
@@ -181,25 +192,21 @@ class _NearbyHospitalsState extends State<NearbyHospitals> {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedHospital != null
-                            ? const Color(0xFF0D1B2E)
-                            : Colors.grey,
+                        backgroundColor: const Color(0xFF0D1B2E),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20),
                         ),
                       ),
-                      onPressed: selectedHospital == null
-                          ? null
-                          : () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => BritishHospitalElhorouk(
-                                    hospitalName: selectedHospital!,
-                                  ),
-                                ),
-                              );
-                            },
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => BritishHospitalElhorouk(
+                              hospitalName: selectedHospital ?? (isArabic ? hospitalsAr[0]['name']! : hospitalsEn[0]['name']!),
+                            ),
+                          ),
+                        );
+                      },
                       child: Text(
                         isArabic ? 'التالي' : 'Next',
                         style: const TextStyle(color: Colors.white, fontSize: 18),

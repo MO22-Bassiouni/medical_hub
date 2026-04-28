@@ -20,33 +20,6 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   final TextEditingController _buildingController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
 
-  bool _isButtonEnabled = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameController.addListener(_validateForm);
-    _addressController.addListener(_validateForm);
-    _apartmentController.addListener(_validateForm);
-    _buildingController.addListener(_validateForm);
-    _phoneController.addListener(_validateForm);
-  }
-
-  void _validateForm() {
-    final bool isValid =
-        _nameController.text.isNotEmpty &&
-        _addressController.text.isNotEmpty &&
-        _apartmentController.text.isNotEmpty &&
-        _buildingController.text.isNotEmpty &&
-        _phoneController.text.isNotEmpty;
-
-    if (isValid != _isButtonEnabled) {
-      setState(() {
-        _isButtonEnabled = isValid;
-      });
-    }
-  }
-
   @override
   void dispose() {
     _nameController.dispose();
@@ -129,7 +102,6 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                   ),
                 ),
 
-
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     20,
@@ -209,27 +181,25 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                           ),
                           const SizedBox(height: 32),
 
-
                           SizedBox(
                             width: double.infinity,
                             height: 56,
                             child: ElevatedButton(
-                              onPressed: _isButtonEnabled
-                                  ? () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const PaymentScreen(),
-                                      ),
-                                    )
-                                  : null,
+                              onPressed: () {
+                                if (_formKey.currentState!.validate()) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                      const PaymentScreen(),
+                                    ),
+                                  );
+                                }
+                              },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: isDark
                                     ? primaryActionColor
                                     : const Color(0xFF001F3F),
-                                disabledBackgroundColor: isDark
-                                    ? Colors.white10
-                                    : const Color(0xFF001F3F).withOpacity(0.4),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16),
                                 ),
@@ -260,15 +230,21 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   }
 
   Widget _buildTextField(
-    String hint,
-    TextEditingController controller,
-    bool isDark,
-    Color textColor,
-    Color fieldBg,
-    Color borderCol,
-  ) {
+      String hint,
+      TextEditingController controller,
+      bool isDark,
+      Color textColor,
+      Color fieldBg,
+      Color borderCol,
+      ) {
     return TextFormField(
       controller: controller,
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Required';
+        }
+        return null;
+      },
       style: TextStyle(color: textColor, fontSize: 15),
       decoration: InputDecoration(
         hintText: hint,
@@ -295,16 +271,22 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   }
 
   Widget _buildPhoneField(
-    TextEditingController controller,
-    bool isDark,
-    Color textColor,
-    Color fieldBg,
-    Color borderCol,
-    bool isArabic,
-  ) {
+      TextEditingController controller,
+      bool isDark,
+      Color textColor,
+      Color fieldBg,
+      Color borderCol,
+      bool isArabic,
+      ) {
     return TextFormField(
       controller: controller,
       keyboardType: TextInputType.phone,
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Required';
+        }
+        return null;
+      },
       style: TextStyle(color: textColor, fontSize: 15),
       decoration: InputDecoration(
         hintText: isArabic ? 'رقم الهاتف' : 'Phone number',

@@ -19,6 +19,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   String _selectedPayment = "Cash";
   bool _showConfirmPopup = false;
 
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _apartmentController = TextEditingController();
@@ -27,15 +28,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   final Color primaryAppColor = const Color(0xFF0D1B3E);
   final Color secondaryBtnColor = const Color(0xFF0D1B3E);
-  final Color successPopupColor = const Color(0xFF0D1B3E);
-
-  bool _isFormValid() {
-    return _nameController.text.isNotEmpty &&
-        _addressController.text.isNotEmpty &&
-        _apartmentController.text.isNotEmpty &&
-        _buildingController.text.isNotEmpty &&
-        _phoneController.text.isNotEmpty;
-  }
+  final Color successPopupColor = const Color(0xFF0B2545);
 
   @override
   void dispose() {
@@ -79,47 +72,79 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
           ),
           body: Stack(
+            alignment: Alignment.center,
             children: [
               SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildDeliveryLocation(headerBorderColor, textColor, isArabic),
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildFormContainer(
-                            formBorderColor,
-                            isDark,
-                            textColor,
-                            cardColor,
-                            isArabic,
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            isArabic ? "الدفع عبر" : "Pay via",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                              color: textColor,
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      _buildDeliveryLocation(headerBorderColor, textColor, isArabic),
+                      Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildFormContainer(
+                              formBorderColor,
+                              isDark,
+                              textColor,
+                              cardColor,
+                              isArabic,
                             ),
-                          ),
-                          const SizedBox(height: 12),
-                          _buildPaymentOptions(isDark, textColor, isArabic),
-                          const SizedBox(height: 15),
-                          _buildNoteField(isDark, textColor, cardColor, isArabic),
-                          const SizedBox(height: 25),
-                          _buildTotalSection(total, textColor, isArabic),
-                          const SizedBox(height: 30),
-                          _buildConfirmButton(isDark, secondaryBtnColor, isArabic),
-                        ],
+                            const SizedBox(height: 20),
+                            Text(
+                              isArabic ? "الدفع عبر" : "Pay via",
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                                color: textColor,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            _buildPaymentOptions(isDark, textColor, isArabic),
+                            const SizedBox(height: 15),
+                            _buildNoteField(isDark, textColor, cardColor, isArabic),
+                            const SizedBox(height: 25),
+                            _buildTotalSection(total, textColor, isArabic),
+                            const SizedBox(height: 30),
+                            _buildConfirmButton(isDark, secondaryBtnColor, isArabic),
+                            const SizedBox(height: 40),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-              if (_showConfirmPopup) _buildConfirmationPopup(isArabic),
+              if (_showConfirmPopup)
+                Container(
+                  width: 270,
+                  height: 95,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  decoration: BoxDecoration(
+                    color: successPopupColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isArabic
+                              ? "سيصل طلبك خلال\n35 دقيقة"
+                              : "Your order will arrive\nwithin 35 minutes",
+                          style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      const Icon(
+                          Icons.delivery_dining_outlined,
+                          color: Color(0xFFBDD4E7),
+                          size: 32
+                      ),
+                    ],
+                  ),
+                ),
             ],
           ),
         );
@@ -159,12 +184,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Widget _buildFormContainer(
-    Color borderColor,
-    bool isDark,
-    Color textColor,
-    Color cardColor,
-    bool isArabic,
-  ) {
+      Color borderColor,
+      bool isDark,
+      Color textColor,
+      Color cardColor,
+      bool isArabic,
+      ) {
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
@@ -180,6 +205,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             isDark: isDark,
             textColor: textColor,
             cardColor: cardColor,
+            isArabic: isArabic,
           ),
           _customTextField(
             isArabic ? "العنوان" : "Address",
@@ -187,6 +213,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             isDark: isDark,
             textColor: textColor,
             cardColor: cardColor,
+            isArabic: isArabic,
           ),
           Row(
             children: [
@@ -197,6 +224,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   isDark: isDark,
                   textColor: textColor,
                   cardColor: cardColor,
+                  isArabic: isArabic,
                 ),
               ),
               const SizedBox(width: 10),
@@ -207,6 +235,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   isDark: isDark,
                   textColor: textColor,
                   cardColor: cardColor,
+                  isArabic: isArabic,
                 ),
               ),
             ],
@@ -218,6 +247,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             isDark: isDark,
             textColor: textColor,
             cardColor: cardColor,
+            isArabic: isArabic,
           ),
         ],
       ),
@@ -225,46 +255,62 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Widget _customTextField(
-    String hint, {
-    bool isPhone = false,
-    required TextEditingController controller,
-    required bool isDark,
-    required Color textColor,
-    required Color cardColor,
-  }) {
+      String hint, {
+        bool isPhone = false,
+        required TextEditingController controller,
+        required bool isDark,
+        required Color textColor,
+        required Color cardColor,
+        required bool isArabic,
+      }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: TextField(
+      child: TextFormField(
         controller: controller,
-        style: TextStyle(color: textColor),
-        onChanged: (value) {
-          setState(() {});
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return isArabic ? 'مطلوب' : 'Required';
+          }
+          return null;
         },
+        style: TextStyle(color: textColor, fontSize: 15),
         keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+          hintStyle: TextStyle(
+            color: isDark ? Colors.white24 : Colors.grey.shade400,
+            fontSize: 14,
+          ),
           suffixIcon: isPhone
               ? const Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Text("🇪🇬", style: TextStyle(fontSize: 18)),
-                )
+            padding: EdgeInsets.all(12),
+            child: Text("🇪🇬", style: TextStyle(fontSize: 18)),
+          )
               : null,
-          border: InputBorder.none,
+          filled: true,
+          fillColor: cardColor,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(
+              color: isDark ? Colors.white12 : Colors.grey.shade300,
+              width: 1,
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFF4A7FA7), width: 1.5),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+          ),
           contentPadding: const EdgeInsets.symmetric(
-            horizontal: 15,
-            vertical: 15,
+            horizontal: 16,
+            vertical: 18,
           ),
         ),
       ),
@@ -280,20 +326,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(options.length, (index) {
         String opt = options[index];
-        bool isSel = _selectedPayment == (isArabic ? optionsAr[index] : optionsEn[index]) || 
-                     _selectedPayment == optionsEn[index] || 
-                     _selectedPayment == optionsAr[index];
-        
-        // Handling selection logic specifically
-        bool currentIsSel = false;
-        if(isArabic) {
-           if (_selectedPayment == optionsAr[index]) currentIsSel = true;
-           // If selected in EN and now in AR
-           if (_selectedPayment == optionsEn[index]) currentIsSel = true;
-        } else {
-           if (_selectedPayment == optionsEn[index]) currentIsSel = true;
-           if (_selectedPayment == optionsAr[index]) currentIsSel = true;
-        }
+        bool currentIsSel = isArabic
+            ? _selectedPayment == optionsAr[index]
+            : _selectedPayment == optionsEn[index];
 
         return GestureDetector(
           onTap: () => setState(() => _selectedPayment = isArabic ? optionsAr[index] : optionsEn[index]),
@@ -305,14 +340,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               color: currentIsSel
                   ? (isDark ? const Color(0xFF5D8AA8) : const Color(0xFFBDD4E7))
                   : (isDark
-                        ? const Color(0xFF2C2C2C)
-                        : const Color(0xFFBDD4E7).withOpacity(0.3)),
+                  ? const Color(0xFF2C2C2C)
+                  : const Color(0xFFBDD4E7).withOpacity(0.3)),
               borderRadius: BorderRadius.circular(12),
               border: currentIsSel
                   ? Border.all(
-                      color: isDark ? Colors.white : Colors.black87,
-                      width: 1.2,
-                    )
+                color: isDark ? Colors.white : Colors.black87,
+                width: 1.2,
+              )
                   : null,
             ),
             child: Text(
@@ -381,30 +416,26 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Widget _buildConfirmButton(bool isDark, Color btnColor, bool isArabic) {
-    bool canConfirm = _isFormValid();
     return SizedBox(
       width: double.infinity,
       height: 60,
       child: ElevatedButton(
-        onPressed: canConfirm
-            ? () {
-                setState(() => _showConfirmPopup = true);
-                Future.delayed(const Duration(seconds: 5), () {
-                  if (mounted) {
-                    Navigator.of(context).popUntil((route) => route.isFirst);
-                  }
-                });
+        onPressed: () {
+          if (_formKey.currentState!.validate()) {
+            setState(() => _showConfirmPopup = true);
+            Future.delayed(const Duration(seconds: 4), () {
+              if (mounted) {
+                Navigator.of(context).popUntil((route) => route.isFirst);
               }
-            : null,
+            });
+          }
+        },
         style: ElevatedButton.styleFrom(
-          backgroundColor: canConfirm
-              ? btnColor
-              : (isDark ? Colors.grey.shade800 : Colors.grey),
+          backgroundColor: btnColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
           ),
         ),
-
         child: Text(
           isArabic ? 'تأكيد الطلب' : 'Order Confirmation',
           style: const TextStyle(
@@ -412,45 +443,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildConfirmationPopup(bool isArabic) {
-    return Container(
-      color: Colors.black.withOpacity(0.6),
-      alignment: Alignment.center,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 40),
-        padding: const EdgeInsets.all(25),
-        decoration: BoxDecoration(
-          color: successPopupColor,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 15),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Expanded(
-              child: Text(
-                isArabic ? 'سيصل طلبك خلال 35 دقيقة' : 'Your order will arrive within 35 minutes',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Icon(
-              Icons.delivery_dining_outlined,
-              color: Color(0xFFBDD4E7),
-              size: 35,
-            ),
-          ],
         ),
       ),
     );

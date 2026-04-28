@@ -13,7 +13,7 @@ class doctors_screen extends StatefulWidget {
 }
 
 class _doctors_screenState extends State<doctors_screen> {
-  int? selectedIndex;
+  int selectedIndex = 0;
 
   final List<Map<String, String>> doctorsEn = [
     {
@@ -101,7 +101,6 @@ class _doctors_screenState extends State<doctors_screen> {
         bool isDark = cubit.isDark;
         bool isArabic = cubit.isArabic;
 
-        // إعدادات الألوان
         Color bgColor = isDark ? const Color(0xFF121212) : Colors.white;
         Color textColor = isDark ? Colors.white : Colors.black;
         Color cardColor = isDark ? const Color(0xFF1E1E1E) : Colors.white;
@@ -190,8 +189,8 @@ class _doctors_screenState extends State<doctors_screen> {
                           border: isSelected
                               ? Border.all(color: primaryBlue, width: 2)
                               : (isDark
-                                    ? Border.all(color: Colors.white10)
-                                    : null),
+                              ? Border.all(color: Colors.white10)
+                              : null),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(
@@ -220,7 +219,7 @@ class _doctors_screenState extends State<doctors_screen> {
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         doctors[index]['name']!,
@@ -325,27 +324,21 @@ class _doctors_screenState extends State<doctors_screen> {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedIndex != null
-                            ? const Color(0xFF0D1B2E)
-                            : (isDark
-                                  ? Colors.grey[800]
-                                  : Colors.grey.shade400),
+                        backgroundColor: const Color(0xFF0D1B2E),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: selectedIndex != null
-                          ? () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => doctor_info_screen(
-                                    doctorData: doctors[selectedIndex!],
-                                  ),
-                                ),
-                              );
-                            }
-                          : null,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => doctor_info_screen(
+                              doctorData: doctors[selectedIndex],
+                            ),
+                          ),
+                        );
+                      },
                       child: Text(
                         isArabic ? 'حجز' : 'Booking',
                         style: const TextStyle(

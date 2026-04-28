@@ -13,7 +13,7 @@ class doctor_info_screen extends StatefulWidget {
 }
 
 class _DoctorInfoScreenState extends State<doctor_info_screen> {
-  int? selectedDayIndex;
+  int selectedDayIndex = 0;
 
   final List<Map<String, dynamic>> availableDaysEn = [
     {'day': 'Wed, Nov 26, 2025', 'isAvailable': true},
@@ -203,17 +203,17 @@ class _DoctorInfoScreenState extends State<doctor_info_screen> {
                         decoration: BoxDecoration(
                           color: !isAvailable
                               ? (isDark
-                                    ? Colors.grey[800]!.withOpacity(0.5)
-                                    : Colors.grey[300])
+                              ? Colors.grey[800]!.withOpacity(0.5)
+                              : Colors.grey[300])
                               : (isSelected ? primaryBlue : unselectedDayColor),
                           borderRadius: BorderRadius.circular(10),
                           border: isSelected
                               ? Border.all(
-                                  color: isDark
-                                      ? Colors.white
-                                      : const Color(0xFF0D1B2E),
-                                  width: 1.5,
-                                )
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF0D1B2E),
+                            width: 1.5,
+                          )
                               : null,
                         ),
                         child: Row(
@@ -226,12 +226,12 @@ class _DoctorInfoScreenState extends State<doctor_info_screen> {
                                 color: isSelected
                                     ? Colors.white
                                     : (isAvailable
-                                          ? (isDark
-                                                ? Colors.white70
-                                                : Colors.black87)
-                                          : (isDark
-                                                ? Colors.grey[600]
-                                                : Colors.grey[600])),
+                                    ? (isDark
+                                    ? Colors.white70
+                                    : Colors.black87)
+                                    : (isDark
+                                    ? Colors.grey[600]
+                                    : Colors.grey[600])),
                               ),
                             ),
                             Container(
@@ -243,13 +243,13 @@ class _DoctorInfoScreenState extends State<doctor_info_screen> {
                                 color: isSelected
                                     ? Colors.white.withOpacity(0.3)
                                     : (isAvailable
-                                          ? primaryBlue
-                                          : Colors.grey[400]),
+                                    ? primaryBlue
+                                    : Colors.grey[400]),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
-                                isSelected 
-                                    ? (isArabic ? 'مختار' : 'Selected') 
+                                isSelected
+                                    ? (isArabic ? 'مختار' : 'Selected')
                                     : (isArabic ? 'اختر' : 'Choose'),
                                 style: const TextStyle(
                                   color: Colors.white,
@@ -274,23 +274,17 @@ class _DoctorInfoScreenState extends State<doctor_info_screen> {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedDayIndex != null
-                            ? const Color(0xFF0D1B2E)
-                            : (isDark
-                                  ? Colors.grey[800]
-                                  : Colors.grey.shade400),
+                        backgroundColor: const Color(0xFF0D1B2E),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: selectedDayIndex != null
-                          ? () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const BookingFormScreen(),
-                              ),
-                            )
-                          : null,
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const BookingFormScreen(),
+                        ),
+                      ),
                       child: Text(
                         isArabic ? 'حجز' : 'Booking',
                         style: const TextStyle(
@@ -311,12 +305,12 @@ class _DoctorInfoScreenState extends State<doctor_info_screen> {
   }
 
   Widget _buildInfoRow(
-    IconData icon,
-    String title,
-    String value,
-    bool isDark, {
-    bool isLocation = false,
-  }) {
+      IconData icon,
+      String title,
+      String value,
+      bool isDark, {
+        bool isLocation = false,
+      }) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -73,7 +73,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Medical Hub',
-          
+
           // دعم اللغة العربية
           locale: cubit.isArabic ? const Locale('ar') : const Locale('en'),
           supportedLocales: const [
@@ -91,7 +91,7 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
             brightness: Brightness.light,
             scaffoldBackgroundColor: const Color(0xFFF6FAFD),
-            fontFamily: cubit.isArabic ? 'Cairo' : null, // يمكنك إضافة خط عربي هنا
+            fontFamily: cubit.isArabic ? 'Cairo' : null,
           ),
 
           darkTheme: ThemeData(
@@ -101,7 +101,9 @@ class MyApp extends StatelessWidget {
           ),
 
           home: startScreen,
+
         );
+
       },
     );
   }

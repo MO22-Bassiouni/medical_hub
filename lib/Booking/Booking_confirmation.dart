@@ -14,6 +14,7 @@ class BookingConfirmation extends StatefulWidget {
 }
 
 class _BookingConfirmationState extends State<BookingConfirmation> {
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController medicalController = TextEditingController();
@@ -21,18 +22,20 @@ class _BookingConfirmationState extends State<BookingConfirmation> {
   bool showSuccess = false;
 
   void confirmBooking() {
-    setState(() {
-      showSuccess = true;
-    });
+    if (_formKey.currentState!.validate()) {
+      setState(() {
+        showSuccess = true;
+      });
 
-    Timer(const Duration(seconds: 3), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const home_escren()),
-        );
-      }
-    });
+      Timer(const Duration(seconds: 3), () {
+        if (mounted) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const home_escren()),
+          );
+        }
+      });
+    }
   }
 
   @override
@@ -72,284 +75,230 @@ class _BookingConfirmationState extends State<BookingConfirmation> {
             alignment: Alignment.center,
             children: [
               SingleChildScrollView(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 40),
-
-                    /// Doctor Card
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        borderRadius: BorderRadius.circular(14),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(isDark ? 0.3 : 0.1),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          const CircleAvatar(
-                            radius: 28,
-                            backgroundImage: AssetImage(
-                              "assets/Booking/DR_Mohamed Ali.png",
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 40),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: cardColor,
+                          borderRadius: BorderRadius.circular(14),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(isDark ? 0.3 : 0.1),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  isArabic ? "د. محمد علي" : "DR. Mohamed Ali",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
-                                    color: textColor,
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            const CircleAvatar(
+                              radius: 28,
+                              backgroundImage: AssetImage(
+                                "assets/Booking/DR_Mohamed Ali.png",
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    isArabic ? "د. محمد علي" : "DR. Mohamed Ali",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                      color: textColor,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  isArabic ? "أستاذ طب القلب والأوعية الدموية" : "Professor of Cardiovascular Medicine",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12,
-                                    color: subTextColor,
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    isArabic ? "أستاذ طب القلب والأوعية الدموية" : "Professor of Cardiovascular Medicine",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12,
+                                      color: subTextColor,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 6),
-                                const Row(
-                                  children: [
-                                    Icon(Icons.star, color: Colors.amber, size: 16),
-                                    Icon(Icons.star, color: Colors.amber, size: 16),
-                                    Icon(Icons.star, color: Colors.amber, size: 16),
-                                    Icon(Icons.star, color: Colors.amber, size: 16),
-                                    Icon(Icons.star_half, color: Colors.amber, size: 16),
-                                  ],
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  isArabic ? "التقييم العام من 260 زائر" : "Overall rating from 260 visitors",
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    color: Color(0xFF4A7FA7),
+                                  const SizedBox(height: 6),
+                                  const Row(
+                                    children: [
+                                      Icon(Icons.star, color: Colors.amber, size: 16),
+                                      Icon(Icons.star, color: Colors.amber, size: 16),
+                                      Icon(Icons.star, color: Colors.amber, size: 16),
+                                      Icon(Icons.star, color: Colors.amber, size: 16),
+                                      Icon(Icons.star_half, color: Colors.amber, size: 16),
+                                    ],
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    isArabic ? "التقييم العام من 260 زائر" : "Overall rating from 260 visitors",
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: Color(0xFF4A7FA7),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-
-                    const SizedBox(height: 51),
-
-                    Container(
-                      height: 65,
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? const Color(0xFF2C3E50)
-                            : appcolors.boxicons(context),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            isArabic ? "تاريخ الزيارة" : "Date of visit",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: textColor,
-                            ),
-                          ),
-                          Text(
-                            isArabic ? "السبت، 29 نوفمبر، 2025" : "Sat, Nov 29, 2025",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: textColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 22),
-
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: appcolors.boxicons(context)),
-                      ),
-                      child: Column(
-                        children: [
-                          TextField(
-                            controller: nameController,
-                            style: TextStyle(color: textColor),
-                            decoration: InputDecoration(
-                              hintText: isArabic ? "الاسم الكامل" : "Full Name",
-                              hintStyle: TextStyle(
-                                color: textColor.withOpacity(0.5),
-                              ),
-                              filled: true,
-                              fillColor: isDark
-                                  ? const Color(0xFF2C3E50)
-                                  : const Color(0xffC0D6E4),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(15),
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          TextField(
-                            controller: phoneController,
-                            style: TextStyle(color: textColor),
-                            decoration: InputDecoration(
-                              hintText: isArabic ? "الهاتف" : "Phone",
-                              hintStyle: TextStyle(
-                                color: textColor.withOpacity(0.5),
-                              ),
-                              filled: true,
-                              fillColor: isDark
-                                  ? const Color(0xFF34495E)
-                                  : appcolors.boxicons(context),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(15),
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          TextField(
-                            controller: medicalController,
-                            style: TextStyle(color: textColor),
-                            decoration: InputDecoration(
-                              hintText: isArabic ? "الرقم الطبي (إن وجد)" : "Medical number, if available",
-                              hintStyle: TextStyle(
-                                color: textColor.withOpacity(0.5),
-                              ),
-                              filled: true,
-                              fillColor: isDark
-                                  ? const Color(0xFF34495E)
-                                  : appcolors.boxicons(context),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(15),
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 16,
-                            color: Color(0xFF4A7FA7),
-                          ),
-                          const SizedBox(width: 5),
-                          Expanded(
-                            child: Text(
-                              isArabic ? "الشروق، حي جاردينيا، عمارة 142" : "El-Shorouk, Gardina neighborhood, Building 142",
+                      const SizedBox(height: 51),
+                      Container(
+                        height: 65,
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? const Color(0xFF2C3E50)
+                              : appcolors.boxicons(context),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              isArabic ? "تاريخ الزيارة" : "Date of visit",
                               style: TextStyle(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                                 color: textColor,
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 50),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 40),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            isArabic ? "السعر الإجمالي" : "Total price",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: textColor,
-                            ),
-                          ),
-                          Text(
-                            isArabic ? "400 ج.م" : "400EGP",
-                            style: const TextStyle(
-                              color: Color(0xFF4A7FA7),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 90),
-
-                    SafeArea(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: SizedBox(
-                          width: double.infinity,
-                          height: 55,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0D1B2E),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
+                            Text(
+                              isArabic ? "السبت، 29 نوفمبر، 2025" : "Sat, Nov 29, 2025",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                color: textColor,
                               ),
                             ),
-                            onPressed: () {
-                              if (nameController.text.isNotEmpty &&
-                                  phoneController.text.isNotEmpty) {
-                                confirmBooking();
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      isArabic ? "يرجى ملء البيانات المطلوبة" : "Please fill in the required data",
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                            child: Text(
-                              isArabic ? "تأكيد الحجز" : "Booking confirmation",
-                              style: const TextStyle(
-                                color: Colors.white,
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: cardColor,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: appcolors.boxicons(context)),
+                        ),
+                        child: Column(
+                          children: [
+                            _buildConfirmationField(
+                              hint: isArabic ? "الاسم الكامل" : "Full Name",
+                              controller: nameController,
+                              isDark: isDark,
+                              textColor: textColor,
+                              isArabic: isArabic,
+                            ),
+                            const SizedBox(height: 12),
+                            _buildConfirmationField(
+                              hint: isArabic ? "الهاتف" : "Phone",
+                              controller: phoneController,
+                              isDark: isDark,
+                              textColor: textColor,
+                              isArabic: isArabic,
+                              keyboardType: TextInputType.phone,
+                            ),
+                            const SizedBox(height: 12),
+                            _buildConfirmationField(
+                              hint: isArabic ? "الرقم الطبي (إن وجد)" : "Medical number, if available",
+                              controller: medicalController,
+                              isDark: isDark,
+                              textColor: textColor,
+                              isArabic: isArabic,
+                              isRequired: false,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.location_on_outlined,
+                              size: 16,
+                              color: Color(0xFF4A7FA7),
+                            ),
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: Text(
+                                isArabic ? "الشروق، حي جاردينيا، عمارة 142" : "El-Shorouk, Gardina neighborhood, Building 142",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12,
+                                  color: textColor,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 50),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 40),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              isArabic ? "السعر الإجمالي" : "Total price",
+                              style: TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.bold,
+                                color: textColor,
+                              ),
+                            ),
+                            Text(
+                              isArabic ? "400 ج.م" : "400EGP",
+                              style: const TextStyle(
+                                color: Color(0xFF4A7FA7),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 90),
+                      SafeArea(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: SizedBox(
+                            width: double.infinity,
+                            height: 55,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF0D1B2E),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                              ),
+                              onPressed: confirmBooking,
+                              child: Text(
+                                isArabic ? "تأكيد الحجز" : "Booking confirmation",
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 40),
-                  ],
+                      const SizedBox(height: 40),
+                    ],
+                  ),
                 ),
               ),
-
               if (showSuccess)
                 Container(
                   width: 270,
@@ -376,6 +325,57 @@ class _BookingConfirmationState extends State<BookingConfirmation> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildConfirmationField({
+    required String hint,
+    required TextEditingController controller,
+    required bool isDark,
+    required Color textColor,
+    required bool isArabic,
+    bool isRequired = true,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      validator: (value) {
+        if (isRequired && (value == null || value.isEmpty)) {
+          return isArabic ? 'مطلوب' : 'Required';
+        }
+        return null;
+      },
+      style: TextStyle(color: textColor, fontSize: 15),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(
+          color: isDark ? Colors.white24 : Colors.grey.shade400,
+          fontSize: 14,
+        ),
+        filled: true,
+        fillColor: isDark ? const Color(0xFF2C3E50) : const Color(0xffC0D6E4),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: const BorderSide(color: Color(0xFF4A7FA7), width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 18,
+        ),
+      ),
     );
   }
 }

@@ -14,7 +14,7 @@ class Chooseyourpreferredtime extends StatefulWidget {
 }
 
 class _ChooseyourpreferredtimeState extends State<Chooseyourpreferredtime> {
-  int? selectedTimeIndex;
+  int selectedTimeIndex = 0;
 
   final List<String> timeSlotsEn = [
     "from 3:00 PM to 5:00 PM",
@@ -123,7 +123,6 @@ class _ChooseyourpreferredtimeState extends State<Chooseyourpreferredtime> {
                   ),
                 ),
 
-                // Booking Button
                 SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.only(top: 10),
@@ -132,24 +131,20 @@ class _ChooseyourpreferredtimeState extends State<Chooseyourpreferredtime> {
                       height: 55,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: selectedTimeIndex != null
-                              ? const Color(0xFF0D1B2E)
-                              : Colors.grey.shade400,
+                          backgroundColor: const Color(0xFF0D1B2E),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(15),
                           ),
                         ),
-                        onPressed: selectedTimeIndex != null
-                            ? () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const BookingConfirmation(),
-                                  ),
-                                );
-                              }
-                            : null,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                              const BookingConfirmation(),
+                            ),
+                          );
+                        },
                         child: Text(
                           isArabic ? "حجز" : "Booking",
                           style: const TextStyle(
@@ -171,13 +166,13 @@ class _ChooseyourpreferredtimeState extends State<Chooseyourpreferredtime> {
   }
 
   Widget _buildTimeSlot(
-    int index,
-    String time,
-    bool isDark,
-    Color textColor,
-    Color cardColor,
-    bool isArabic,
-  ) {
+      int index,
+      String time,
+      bool isDark,
+      Color textColor,
+      Color cardColor,
+      bool isArabic,
+      ) {
     bool isSelected = selectedTimeIndex == index;
 
     return GestureDetector(

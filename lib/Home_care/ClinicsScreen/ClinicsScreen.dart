@@ -17,7 +17,7 @@ class ClinicsScreen extends StatefulWidget {
 }
 
 class _BritishHospitalElhoroukState extends State<ClinicsScreen> {
-  int? selectedClinic;
+  int selectedClinic = 0;
 
   final List<Map<String, dynamic>> clinicsEn = [
     {
@@ -218,8 +218,8 @@ class _BritishHospitalElhoroukState extends State<ClinicsScreen> {
                                       color: isSelected
                                           ? Colors.white70
                                           : (isDark
-                                                ? Colors.grey[400]
-                                                : Colors.black54),
+                                          ? Colors.grey[400]
+                                          : Colors.black54),
                                     ),
                                   ),
                                 ],
@@ -240,26 +240,22 @@ class _BritishHospitalElhoroukState extends State<ClinicsScreen> {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedClinic != null
-                            ? const Color(0xFF0D1B2E)
-                            : (isDark ? Colors.grey[800] : Colors.grey),
+                        backgroundColor: const Color(0xFF0D1B2E),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: selectedClinic == null
-                          ? null
-                          : () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => doctors_screen(
-                                    specialtyName:
-                                        clinics[selectedClinic!]['title'],
-                                  ),
-                                ),
-                              );
-                            },
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => doctors_screen(
+                              specialtyName:
+                              clinics[selectedClinic]['title'],
+                            ),
+                          ),
+                        );
+                      },
                       child: Text(
                         isArabic ? 'التالي' : 'Next',
                         style: const TextStyle(color: Colors.white, fontSize: 20),

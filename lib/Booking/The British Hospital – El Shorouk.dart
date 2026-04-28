@@ -14,7 +14,7 @@ class BritishHospitalElhorouk extends StatefulWidget {
 }
 
 class _BritishHospitalElhoroukState extends State<BritishHospitalElhorouk> {
-  int? selectedClinic;
+  int selectedClinic = 0;
 
   final List<Map<String, dynamic>> clinicsEn = [
     {
@@ -225,26 +225,21 @@ class _BritishHospitalElhoroukState extends State<BritishHospitalElhorouk> {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedClinic != null
-                            ? const Color(0xFF0D1B2E)
-                            : Colors.grey,
+                        backgroundColor: const Color(0xFF0D1B2E),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: selectedClinic == null
-                          ? null
-                          : () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => Cardiology(
-                                    specialtyName:
-                                        clinics[selectedClinic!]['title'],
-                                  ),
-                                ),
-                              );
-                            },
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Cardiology(
+                              specialtyName: clinics[selectedClinic]['title'],
+                            ),
+                          ),
+                        );
+                      },
                       child: Text(
                         isArabic ? 'التالي' : 'Next',
                         style: const TextStyle(color: Colors.white, fontSize: 20),

@@ -18,6 +18,7 @@ class BookingScreen extends StatefulWidget {
 }
 
 class _BookingScreenState extends State<BookingScreen> {
+  final _formKey = GlobalKey<FormState>();
   bool _showConfirmPopup = false;
 
   final TextEditingController _nameController = TextEditingController();
@@ -28,6 +29,27 @@ class _BookingScreenState extends State<BookingScreen> {
 
   final Color primaryAppColor = const Color(0xFF0A1931);
   final Color successPopupColor = const Color(0xFF0D1B3E);
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _addressController.dispose();
+    _apartmentController.dispose();
+    _buildingController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  void _submitForm() {
+    if (_formKey.currentState!.validate()) {
+      setState(() => _showConfirmPopup = true);
+      Future.delayed(const Duration(seconds: 4), () {
+        if (mounted) {
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        }
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,21 +77,56 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
           ),
           body: Stack(
+            alignment: Alignment.center,
             children: [
               SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    _buildHeaderBanner(isArabic),
-                    const SizedBox(height: 20),
-                    _buildDateTimeCard(accentCardColor, isDark),
-                    const SizedBox(height: 20),
-                    _buildFormContainer(isDark, fieldColor, textColor, isArabic),
-                  ],
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      _buildHeaderBanner(isArabic),
+                      const SizedBox(height: 20),
+                      _buildDateTimeCard(accentCardColor, isDark),
+                      const SizedBox(height: 20),
+                      _buildFormContainer(isDark, fieldColor, textColor, isArabic),
+                      const SizedBox(height: 40),
+                    ],
+                  ),
                 ),
               ),
-
-              if (_showConfirmPopup) _buildSuccessPopup(isArabic),
+              if (_showConfirmPopup)
+                Container(
+                  width: 270,
+                  height: 95,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  decoration: BoxDecoration(
+                    color: successPopupColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isArabic
+                              ? "تم تسجيل طلب الزيارة\nبنجاح"
+                              : "Your visit request has\nbeen successful",
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600
+                          ),
+                        ),
+                      ),
+                      const Icon(
+                          Icons.check_circle,
+                          color: Color(0xFF00C853),
+                          size: 28
+                      ),
+                    ],
+                  ),
+                ),
             ],
           ),
         );
@@ -88,7 +145,7 @@ class _BookingScreenState extends State<BookingScreen> {
       child: Column(
         children: [
           Text(
-            isArabic 
+            isArabic
                 ? 'الفحص المنزلي أصبح أسهل\nاحجز زيارتك وسنأتي إليك\nمباشرة حتى باب منزلك'
                 : 'Home testing made easy\nbook your visit and we\'ll come\nright to your doorstep',
             textAlign: TextAlign.center,
@@ -154,9 +211,9 @@ class _BookingScreenState extends State<BookingScreen> {
       ),
       child: Column(
         children: [
-          _buildTextField(isArabic ? 'الاسم الكامل' : 'Full Name', _nameController, fieldColor, textColor),
+          _buildTextField(isArabic ? 'الاسم الكامل' : 'Full Name', _nameController, isDark, fieldColor, textColor, isArabic),
           const SizedBox(height: 15),
-          _buildTextField(isArabic ? 'العنوان' : 'Address', _addressController, fieldColor, textColor),
+          _buildTextField(isArabic ? 'العنوان' : 'Address', _addressController, isDark, fieldColor, textColor, isArabic),
           const SizedBox(height: 15),
           Row(
             children: [
@@ -164,8 +221,10 @@ class _BookingScreenState extends State<BookingScreen> {
                 child: _buildTextField(
                   isArabic ? 'الشقة' : 'Apartment',
                   _apartmentController,
+                  isDark,
                   fieldColor,
                   textColor,
+                  isArabic,
                 ),
               ),
               const SizedBox(width: 15),
@@ -173,14 +232,16 @@ class _BookingScreenState extends State<BookingScreen> {
                 child: _buildTextField(
                   isArabic ? 'العمارة' : 'Building',
                   _buildingController,
+                  isDark,
                   fieldColor,
                   textColor,
+                  isArabic,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 15),
-          _buildPhoneField(fieldColor, textColor, isArabic),
+          _buildPhoneField(isDark, fieldColor, textColor, isArabic),
           const SizedBox(height: 30),
           _buildConfirmationButton(isArabic),
         ],
@@ -189,95 +250,97 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget _buildTextField(
-    String hint,
-    TextEditingController controller,
-    Color fieldColor,
-    Color textColor,
-  ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: fieldColor,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 5),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        onChanged: (_) => setState(() {}),
-        style: TextStyle(color: textColor),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: Colors.grey),
-          filled: true,
-          fillColor: fieldColor,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 15,
-            vertical: 15,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
+      String hint,
+      TextEditingController controller,
+      bool isDark,
+      Color fieldColor,
+      Color textColor,
+      bool isArabic,
+      ) {
+    return TextFormField(
+      controller: controller,
+      style: TextStyle(color: textColor, fontSize: 15),
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return isArabic ? 'مطلوب' : 'Required';
+        }
+        return null;
+      },
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(color: isDark ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+        filled: true,
+        fillColor: fieldColor,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.grey.shade300),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF4A7FA7), width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
         ),
       ),
     );
   }
 
-  Widget _buildPhoneField(Color fieldColor, Color textColor, bool isArabic) {
-    return Container(
-      decoration: BoxDecoration(
-        color: fieldColor,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 5),
-        ],
-      ),
-      child: TextField(
-        controller: _phoneController,
-        onChanged: (_) => setState(() {}),
-        style: TextStyle(color: textColor),
-        decoration: InputDecoration(
-          hintText: isArabic ? 'رقم الهاتف' : 'Phone number',
-          hintStyle: const TextStyle(color: Colors.grey),
-          suffixIcon: const Padding(
-            padding: EdgeInsets.all(12.0),
-            child: Text("🇪🇬", style: TextStyle(fontSize: 20)),
-          ),
-          filled: true,
-          fillColor: fieldColor,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
+  Widget _buildPhoneField(bool isDark, Color fieldColor, Color textColor, bool isArabic) {
+    return TextFormField(
+      controller: _phoneController,
+      style: TextStyle(color: textColor, fontSize: 15),
+      keyboardType: TextInputType.phone,
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return isArabic ? 'مطلوب' : 'Required';
+        }
+        return null;
+      },
+      decoration: InputDecoration(
+        hintText: isArabic ? 'رقم الهاتف' : 'Phone number',
+        hintStyle: TextStyle(color: isDark ? Colors.white24 : Colors.grey.shade400, fontSize: 14),
+        suffixIcon: const Padding(
+          padding: EdgeInsets.all(12.0),
+          child: Text("🇪🇬", style: TextStyle(fontSize: 18)),
+        ),
+        filled: true,
+        fillColor: fieldColor,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.grey.shade300),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF4A7FA7), width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
         ),
       ),
     );
   }
 
   Widget _buildConfirmationButton(bool isArabic) {
-    bool isValid =
-        _nameController.text.isNotEmpty &&
-        _addressController.text.isNotEmpty &&
-        _apartmentController.text.isNotEmpty &&
-        _buildingController.text.isNotEmpty &&
-        _phoneController.text.isNotEmpty;
-
     return ElevatedButton(
-      onPressed: isValid
-          ? () {
-              setState(() => _showConfirmPopup = true);
-              Future.delayed(const Duration(seconds: 5), () {
-                if (mounted) {
-                  Navigator.of(context).popUntil((route) => route.isFirst);
-                }
-              });
-            }
-          : null,
+      onPressed: _submitForm,
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryAppColor,
         minimumSize: const Size(double.infinity, 60),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        elevation: 0,
       ),
       child: Text(
         isArabic ? 'تأكيد' : 'Confirmation',
@@ -285,43 +348,6 @@ class _BookingScreenState extends State<BookingScreen> {
           color: Colors.white,
           fontSize: 18,
           fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSuccessPopup(bool isArabic) {
-    return Container(
-      color: Colors.black.withOpacity(0.6),
-      alignment: Alignment.center,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 40),
-        padding: const EdgeInsets.all(25),
-        decoration: BoxDecoration(
-          color: successPopupColor,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 15),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Expanded(
-              child: Text(
-                isArabic 
-                    ? 'تم تسجيل طلب الزيارة بنجاح' 
-                    : 'Your visit request has been successfully registered',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Icon(Icons.check_circle_outline, color: Colors.green, size: 35),
-          ],
         ),
       ),
     );

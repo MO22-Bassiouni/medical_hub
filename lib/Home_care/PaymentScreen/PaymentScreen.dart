@@ -12,6 +12,7 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
+  final _formKey = GlobalKey<FormState>();
   final _cardholderNameController = TextEditingController();
   final _cardNumberController = TextEditingController();
   final _expirationDateController = TextEditingController();
@@ -22,48 +23,32 @@ class _PaymentScreenState extends State<PaymentScreen> {
   final _expirationDateFocus = FocusNode();
   final _cvvFocus = FocusNode();
 
-  bool _isButtonEnabled = false;
   bool _showSuccessMessage = false;
 
   @override
   void initState() {
     super.initState();
-    _cardholderNameController.addListener(_validateFields);
-    _cardNumberController.addListener(_validateFields);
-    _expirationDateController.addListener(_validateFields);
-    _cvvController.addListener(_validateFields);
-
     _cardholderNameFocus.addListener(() => setState(() {}));
     _cardNumberFocus.addListener(() => setState(() {}));
     _expirationDateFocus.addListener(() => setState(() {}));
     _cvvFocus.addListener(() => setState(() {}));
   }
 
-  void _validateFields() {
-    final allFilled =
-        _cardholderNameController.text.isNotEmpty &&
-        _cardNumberController.text.isNotEmpty &&
-        _expirationDateController.text.isNotEmpty &&
-        _cvvController.text.isNotEmpty;
-
-    setState(() {
-      _isButtonEnabled = allFilled;
-    });
-  }
-
   void _submitPayment() {
-    setState(() {
-      _showSuccessMessage = true;
-    });
+    if (_formKey.currentState!.validate()) {
+      setState(() {
+        _showSuccessMessage = true;
+      });
 
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const home_escren()),
-        );
-      }
-    });
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const home_escren()),
+          );
+        }
+      });
+    }
   }
 
   @override
@@ -111,158 +96,162 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ),
           ),
           body: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 16,
-                  ),
-                  child: Text(
-                    isArabic ? "الدفع عبر" : "Pay via",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: textColor,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Container(
-                    width: double.infinity,
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
                     padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
                       vertical: 16,
-                      horizontal: 20,
                     ),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? const Color(0xFF4A7FA7).withOpacity(0.2)
-                          : const Color(0xFFBDD4E7).withOpacity(.8),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.payment, color: Color(0xFF4A7FA7)),
-                        const SizedBox(width: 12),
-                        Text(
-                          isArabic ? "الدفع أونلاين" : "Online Payment",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: textColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: cardColor,
-                      border: Border.all(
-                        color: isDark
-                            ? Colors.white12
-                            : const Color(0xFF4A78A8).withOpacity(.3),
+                    child: Text(
+                      isArabic ? "الدفع عبر" : "Pay via",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: textColor,
                       ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Column(
-                      children: [
-                        _buildTextField(
-                          isArabic ? "اسم صاحب البطاقة" : "Cardholder's Name",
-                          _cardholderNameController,
-                          _cardholderNameFocus,
-                          isDark,
-                          textColor,
-                          fieldBgColor,
-                          isArabic,
-                        ),
-                        const SizedBox(height: 16),
-                        _buildTextField(
-                          isArabic ? "رقم البطاقة" : "Card number",
-                          _cardNumberController,
-                          _cardNumberFocus,
-                          isDark,
-                          textColor,
-                          fieldBgColor,
-                          isArabic,
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _buildTextField(
-                                isArabic ? "تاريخ الانتهاء" : "Expiration date",
-                                _expirationDateController,
-                                _expirationDateFocus,
-                                isDark,
-                                textColor,
-                                fieldBgColor,
-                                isArabic,
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: _buildTextField(
-                                isArabic ? "رمز التحقق\n(CVV)" : "Verification code\n(CVV)",
-                                _cvvController,
-                                _cvvFocus,
-                                isDark,
-                                textColor,
-                                fieldBgColor,
-                                isArabic,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 25),
-                if (_showSuccessMessage)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 16,
+                        horizontal: 20,
+                      ),
                       decoration: BoxDecoration(
-                        color: const Color(0xff0B2545),
-                        borderRadius: BorderRadius.circular(16),
+                        color: isDark
+                            ? const Color(0xFF4A7FA7).withOpacity(0.2)
+                            : const Color(0xFFBDD4E7).withOpacity(.8),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.check_circle,
-                            color: Colors.green,
-                            size: 30,
-                          ),
+                          const Icon(Icons.payment, color: Color(0xFF4A7FA7)),
                           const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              isArabic 
-                                  ? "تم تأكيد الزيارة - كن مستعداً،\nطبيبك في الطريق إليك" 
-                                  : "Visit confirmed — stay ready,\nyour doctor is coming to you",
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                height: 1.4,
-                                color: Colors.white,
-                              ),
+                          Text(
+                            isArabic ? "الدفع أونلاين" : "Online Payment",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                const SizedBox(height: 40),
-              ],
+                  const SizedBox(height: 32),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: cardColor,
+                        border: Border.all(
+                          color: isDark
+                              ? Colors.white12
+                              : const Color(0xFF4A78A8).withOpacity(.3),
+                        ),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Column(
+                        children: [
+                          _buildTextField(
+                            isArabic ? "اسم صاحب البطاقة" : "Cardholder's Name",
+                            _cardholderNameController,
+                            _cardholderNameFocus,
+                            isDark,
+                            textColor,
+                            fieldBgColor,
+                            isArabic,
+                          ),
+                          const SizedBox(height: 16),
+                          _buildTextField(
+                            isArabic ? "رقم البطاقة" : "Card number",
+                            _cardNumberController,
+                            _cardNumberFocus,
+                            isDark,
+                            textColor,
+                            fieldBgColor,
+                            isArabic,
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _buildTextField(
+                                  isArabic ? "تاريخ الانتهاء" : "Expiration date",
+                                  _expirationDateController,
+                                  _expirationDateFocus,
+                                  isDark,
+                                  textColor,
+                                  fieldBgColor,
+                                  isArabic,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: _buildTextField(
+                                  isArabic ? "رمز التحقق\n(CVV)" : "Verification code\n(CVV)",
+                                  _cvvController,
+                                  _cvvFocus,
+                                  isDark,
+                                  textColor,
+                                  fieldBgColor,
+                                  isArabic,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 25),
+                  if (_showSuccessMessage)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: const Color(0xff0B2545),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.check_circle,
+                              color: Colors.green,
+                              size: 30,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                isArabic
+                                    ? "تم تأكيد الزيارة - كن مستعداً،\nطبيبك في الطريق إليك"
+                                    : "Visit confirmed — stay ready,\nyour doctor is coming to you",
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.4,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 40),
+                ],
+              ),
             ),
           ),
           bottomNavigationBar: SafeArea(
@@ -271,12 +260,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
               child: SizedBox(
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: _isButtonEnabled ? _submitPayment : null,
+                  onPressed: _submitPayment,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF0A1D37),
-                    disabledBackgroundColor: const Color(
-                      0xFF0A1D37,
-                    ).withOpacity(.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -299,52 +285,54 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Widget _buildTextField(
-    String hint,
-    TextEditingController controller,
-    FocusNode focusNode,
-    bool isDark,
-    Color textColor,
-    Color fieldBgColor,
-    bool isArabic,
-  ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: fieldBgColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: focusNode.hasFocus
-              ? (isDark ? Colors.blue.shade300 : Colors.black)
-              : Colors.transparent,
-          width: 2,
+      String hint,
+      TextEditingController controller,
+      FocusNode focusNode,
+      bool isDark,
+      Color textColor,
+      Color fieldBgColor,
+      bool isArabic,
+      ) {
+    return TextFormField(
+      controller: controller,
+      focusNode: focusNode,
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return isArabic ? 'مطلوب' : 'Required';
+        }
+        return null;
+      },
+      style: TextStyle(color: textColor, fontSize: 15),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(
+          color: isDark ? Colors.white24 : Colors.grey.shade400,
+          fontSize: 14,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.2 : .08),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
+        filled: true,
+        fillColor: fieldBgColor,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(
+            color: isDark ? Colors.white12 : Colors.grey.shade300,
+            width: 1,
           ),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        focusNode: focusNode,
-        style: TextStyle(color: textColor),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: TextStyle(
-            color: isDark ? Colors.white38 : Colors.black26,
-            fontSize: 14,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
-          filled: true,
-          fillColor: fieldBgColor,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 16,
-          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFF4A7FA7), width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 18,
         ),
       ),
     );

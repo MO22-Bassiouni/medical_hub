@@ -14,7 +14,7 @@ class Doctorsinformation extends StatefulWidget {
 }
 
 class _DoctorInfoScreenState extends State<Doctorsinformation> {
-  int? selectedDayIndex;
+  int selectedDayIndex = 0;
 
   final List<Map<String, dynamic>> availableDaysEn = [
     {'day': 'Wed, Nov 26, 2025', 'isAvailable': true},
@@ -184,10 +184,10 @@ class _DoctorInfoScreenState extends State<Doctorsinformation> {
                     return GestureDetector(
                       onTap: isAvailable
                           ? () {
-                              setState(() {
-                                selectedDayIndex = index;
-                              });
-                            }
+                        setState(() {
+                          selectedDayIndex = index;
+                        });
+                      }
                           : null,
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 12),
@@ -199,18 +199,18 @@ class _DoctorInfoScreenState extends State<Doctorsinformation> {
                           color: !isAvailable
                               ? (isDark ? Colors.white10 : Colors.grey[300])
                               : (isSelected
-                                    ? const Color(0xFF4A7FA7)
-                                    : (isDark
-                                          ? const Color(0xFF2C3E50)
-                                          : const Color(0xFFC0D6E4))),
+                              ? const Color(0xFF4A7FA7)
+                              : (isDark
+                              ? const Color(0xFF2C3E50)
+                              : const Color(0xFFC0D6E4))),
                           borderRadius: BorderRadius.circular(10),
                           border: isSelected
                               ? Border.all(
-                                  color: isDark
-                                      ? Colors.white
-                                      : const Color(0xFF0D1B2E),
-                                  width: 1.5,
-                                )
+                            color: isDark
+                                ? Colors.white
+                                : const Color(0xFF0D1B2E),
+                            width: 1.5,
+                          )
                               : null,
                         ),
                         child: Row(
@@ -223,8 +223,8 @@ class _DoctorInfoScreenState extends State<Doctorsinformation> {
                                 color: isSelected
                                     ? Colors.white
                                     : (isAvailable
-                                          ? textColor
-                                          : Colors.grey[600]),
+                                    ? textColor
+                                    : Colors.grey[600]),
                               ),
                             ),
                             Container(
@@ -236,13 +236,13 @@ class _DoctorInfoScreenState extends State<Doctorsinformation> {
                                 color: isSelected
                                     ? Colors.white.withOpacity(0.3)
                                     : (isAvailable
-                                          ? const Color(0xFF4A7FA7)
-                                          : Colors.grey[400]),
+                                    ? const Color(0xFF4A7FA7)
+                                    : Colors.grey[400]),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
-                                isSelected 
-                                    ? (isArabic ? 'مختار' : 'Selected') 
+                                isSelected
+                                    ? (isArabic ? 'مختار' : 'Selected')
                                     : (isArabic ? 'اختر' : 'Choose'),
                                 style: const TextStyle(
                                   color: Colors.white,
@@ -267,24 +267,20 @@ class _DoctorInfoScreenState extends State<Doctorsinformation> {
                     height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: selectedDayIndex != null
-                            ? const Color(0xFF0D1B2E)
-                            : Colors.grey.shade400,
+                        backgroundColor: const Color(0xFF0D1B2E),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: selectedDayIndex != null
-                          ? () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      const Chooseyourpreferredtime(),
-                                ),
-                              );
-                            }
-                          : null,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                            const Chooseyourpreferredtime(),
+                          ),
+                        );
+                      },
                       child: Text(
                         isArabic ? 'حجز' : 'Booking',
                         style: const TextStyle(
@@ -305,12 +301,12 @@ class _DoctorInfoScreenState extends State<Doctorsinformation> {
   }
 
   Widget _buildInfoRow(
-    IconData icon,
-    String title,
-    String value,
-    Color textColor, {
-    bool isLocation = false,
-  }) {
+      IconData icon,
+      String title,
+      String value,
+      Color textColor, {
+        bool isLocation = false,
+      }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 15),
       child: Row(
