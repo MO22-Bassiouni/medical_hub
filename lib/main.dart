@@ -74,7 +74,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Medical Hub',
 
-          // دعم اللغة العربية
+
           locale: cubit.isArabic ? const Locale('ar') : const Locale('en'),
           supportedLocales: const [
             Locale('en'),
